@@ -11,7 +11,38 @@ Built with Python 3.12+ • CustomTkinter • yt-dlp • FFmpeg
 ![platform](https://img.shields.io/badge/platform-Windows-0078D6)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+### [⬇️ Baixe aqui (Windows 64-bit)](https://github.com/DiOliveira011/CovilMusicDownloader/releases/latest/download/CovilMusicDownloader-win64.zip)
+
 </div>
+
+---
+
+## ⬇️ Baixe e use (Português)
+
+**[➡️ Clique aqui para baixar o app (.zip, Windows 64-bit)](https://github.com/DiOliveira011/CovilMusicDownloader/releases/latest/download/CovilMusicDownloader-win64.zip)**
+&nbsp;•&nbsp; ou veja todas as versões na [página de Releases](https://github.com/DiOliveira011/CovilMusicDownloader/releases).
+
+Não precisa instalar Python, FFmpeg nem nada — **está tudo embutido**.
+
+1. **Baixe** o arquivo `CovilMusicDownloader-win64.zip`.
+2. **Extraia a pasta inteira** num local normal (ex.: Área de Trabalho). Evite
+   rodar de dentro de pastas do OneDrive — deixa a primeira abertura mais lenta.
+3. Abra a pasta extraída e execute **`CovilMusicDownloader.exe`**.
+   _(Mantenha a pasta junta — não copie só o `.exe`.)_
+
+### Como usar
+1. Na aba **Home**, cole um link do **YouTube** (vídeo, playlist ou canal) ou do **Spotify**.
+2. Clique em **Preview** para ver capa, título, autor e nº de faixas.
+3. Escolha o formato: **MP3 / FLAC / WAV** (áudio) ou **MP4** (vídeo, até 1080p).
+4. Clique em **Download** e acompanhe o progresso na aba **Downloads**
+   (pausar / continuar / cancelar). Os arquivos vão, por padrão, para
+   `Música\Covil Music Downloader`.
+
+> 💡 **Spotify:** crie um app no
+> [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) e cole o
+> **Client ID** e **Client Secret** em **Configurações → Spotify**.
+> Se aparecer "FFmpeg não encontrado", ele já vem embutido — basta usar o `.exe`
+> de dentro da pasta extraída.
 
 ---
 
