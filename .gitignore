@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Covil Music Downloader - .gitignore
+# ---------------------------------------------------------------------------
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging (keep build/covil.spec, ignore PyInstaller output)
+/build/_work/
+/build/covil/
+/build/CovilMusicDownloader/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# PyInstaller
+*.spec.bak
+*.manifest
+
+# Application runtime data (generated)
+/downloads/
+/logs/
+*.log
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# User configuration (secrets / local paths)
+config.json
+.env
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Bundled binaries (downloaded separately, never committed)
+/bin/
+/vendor/
+
+# Distributable archives
+*.zip

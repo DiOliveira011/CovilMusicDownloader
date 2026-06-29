@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# Covil Music Downloader
+# ---------------------------------------------------------------------------
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "covil-music-downloader"
+version = "1.0.0"
+description = "A modern desktop application to download music and playlists from YouTube and Spotify."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Covil" }]
+keywords = ["youtube", "spotify", "downloader", "music", "customtkinter"]
+
+dependencies = [
+    "customtkinter>=5.2.2",
+    "yt-dlp>=2024.4.9",
+    "spotipy>=2.23.0",
+    "mutagen>=1.47.0",
+    "Pillow>=10.2.0",
+    "requests>=2.31.0",
+    "just_playback>=0.1.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "mypy>=1.9.0",
+    "ruff>=0.3.0",
+    "pyinstaller>=6.5.0",
+]
+
+[project.gui-scripts]
+covil = "covil.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---------------------------------------------------------------------------
+# Tooling configuration
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM"]
+# B008: false positives on default factories; UP042: we intentionally use the
+# (str, Enum) idiom for JSON-friendly enums; SIM105: explicit, commented
+# try/except blocks read more clearly than contextlib.suppress here.
+ignore = ["B008", "UP042", "SIM105"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q"

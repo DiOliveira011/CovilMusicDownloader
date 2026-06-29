@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# Covil Music Downloader - runtime dependencies
+# Python 3.12+
+# ---------------------------------------------------------------------------
+
+customtkinter>=5.2.2      # Modern themed Tkinter UI toolkit
+yt-dlp>=2024.4.9          # YouTube / media extraction & download engine
+spotipy>=2.23.0           # Spotify Web API client
+mutagen>=1.47.0           # Audio metadata (ID3 / FLAC / etc.) tagging
+Pillow>=10.2.0            # Image handling (thumbnails / cover art)
+requests>=2.31.0          # HTTP client (thumbnails, search helpers)
+just_playback>=0.1.8      # In-app audio playback (MP3/FLAC/WAV)
