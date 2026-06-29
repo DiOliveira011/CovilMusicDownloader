@@ -20,13 +20,17 @@ Built with Python 3.12+ • CustomTkinter • yt-dlp • FFmpeg
 - 🎬 **YouTube** — download single videos, playlists, channels and albums.
 - 🟢 **Spotify** — resolve tracks, albums, playlists and liked songs, then fetch the
   best matching audio from YouTube automatically.
-- 🎚️ **Formats** — export to **MP3**, **FLAC** or **WAV** with selectable quality.
+- 🎚️ **Formats** — export audio to **MP3**, **FLAC** or **WAV**, or download the
+  **MP4** video (up to 1080p) — all selectable per download.
 - 🏷️ **Metadata** — automatic title, artist, album, year, track number and cover art.
 - 🔎 **Search** — search YouTube directly inside the app and download without a browser.
 - 📚 **Library** — scan your downloads folder and browse artists, albums and playlists.
+- ▶️ **Player** — a built-in audio player with seek, play/pause and volume.
+- ⭐ **Favorites** — star tracks from the Library or History for quick access.
 - 🕓 **History** — every download is recorded in a local SQLite database.
 - 📥 **Queue** — multiple concurrent downloads with pause / resume / cancel.
 - 📊 **Progress** — live speed, ETA, percentage and current-file reporting.
+- 🔄 **Updates** — optional check for new releases on startup.
 - 🎨 **Orc theme** — a dark green / black / grey UI inspired by Spotify, Steam and Discord.
 
 ## 🏛️ Architecture
@@ -102,25 +106,34 @@ mypy src               # type-check
 
 ## 📦 Build a Windows executable
 
+The build bundles **everything** — Python, Tcl/Tk, the audio backend and FFmpeg —
+so the result runs on any 64-bit Windows machine with nothing pre-installed.
+
+1. Put `ffmpeg.exe` and `ffprobe.exe` in a `bin/` folder at the project root
+   (they are bundled into the app). Get them from
+   [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) or
+   [BtbN](https://github.com/BtbN/FFmpeg-Builds/releases).
+2. Build:
+
 ```bash
 pip install -r requirements-dev.txt
 python tools/make_icon.py        # generate assets/icons/covil.ico (optional)
 pyinstaller build/covil.spec
 ```
 
-The standalone app is produced in `dist/CovilMusicDownloader/` — run
-`CovilMusicDownloader.exe`. Tcl/Tk and the audio backend are bundled
-automatically; FFmpeg is **not** bundled, so install it separately (or drop
-`ffmpeg.exe` in a `bin/` folder next to the executable).
+The self-contained app is produced in `dist/CovilMusicDownloader/`. Distribute
+the **whole folder** (zip it) and run `CovilMusicDownloader.exe` inside — keep
+the folder together (don't copy the `.exe` on its own). Tip: extract/run it from
+a normal folder, not a cloud-synced one, for the fastest startup.
 
 ## 🗺️ Roadmap
 
 | Version | Scope |
 |---------|-------|
-| **V1**  | YouTube downloader |
-| **V2**  | Preview, Library, History |
-| **V3**  | Spotify, in-app Search |
-| **V4**  | Built-in Player, auto-updater, favourites |
+| **V1** ✅ | YouTube downloader |
+| **V2** ✅ | Preview, Library, History |
+| **V3** ✅ | Spotify, in-app Search |
+| **V4** ✅ | Built-in Player, update checker, favourites, MP4 video |
 
 ## ⚠️ Disclaimer
 
